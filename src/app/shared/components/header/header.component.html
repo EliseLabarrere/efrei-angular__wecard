@@ -1,8 +1,7 @@
 <header>
   <div class="header">
-    <h1 class="header__title">Wecards</h1>
+    <a routerLink="/" class="header__title">Wecards</a>
     <nav class="header__nav">
-      <a routerLink="/" class="header__nav-link">Accueil</a>
       <a routerLink="/collection/explore" class="header__nav-link">Explorer</a>
       @if (currentUser()) {
         <a routerLink="/collection/user/{{ currentUser()?.id }}" class="header__nav-link"
