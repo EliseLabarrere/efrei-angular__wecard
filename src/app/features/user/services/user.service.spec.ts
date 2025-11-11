@@ -13,7 +13,7 @@ describe('UserService', () => {
     firstname: 'Alice',
     lastname: 'Smith',
     email: 'alice@test.com',
-    isAdmin: false,
+    role: null, // mis à jour
     secretQuestion: 'Question?',
     secretAnswer: 'Answer',
     createdAt: new Date(),
@@ -22,7 +22,7 @@ describe('UserService', () => {
 
   const mockUsers: User[] = [
     mockUser,
-    { ...mockUser, id: 2, firstname: 'Bob', email: 'bob@test.com' },
+    { ...mockUser, id: 2, firstname: 'Bob', email: 'bob@test.com', role: 'admin' },
   ];
 
   beforeEach(() => {
@@ -53,7 +53,7 @@ describe('UserService', () => {
   });
 
   it('should update a user', done => {
-    const updatedUser: User = { ...mockUser, firstname: 'Updated Alice' };
+    const updatedUser: User = { ...mockUser, firstname: 'Updated Alice', role: 'admin' };
     apiServiceMock.put.and.returnValue(of(updatedUser));
 
     service.updateUser(updatedUser).subscribe((user: User) => {

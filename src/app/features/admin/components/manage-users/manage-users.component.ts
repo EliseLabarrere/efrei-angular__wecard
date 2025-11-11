@@ -5,7 +5,7 @@ import { UserService } from '../../../user/services/user.service';
 import { User } from '../../../user/models/user.model';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faUserLock, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faTrash, faCirclePlus, faCircleMinus } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
   selector: 'app-manage-users',
@@ -20,8 +20,10 @@ export class ManageUsersComponent implements OnInit {
   users = signal<User[]>([]);
   loading = signal(true);
   error = signal<string>('');
-  faUserLock = faUserLock;
+
   faTrash = faTrash;
+  faCirclePlus = faCirclePlus;
+  faCircleMinus = faCircleMinus;
 
   ngOnInit() {
     this.fetchUsers();
@@ -42,18 +44,36 @@ export class ManageUsersComponent implements OnInit {
     });
   }
 
-  toggleAdmin(user: User) {
-    const previousValue = user.isAdmin;
-    user.isAdmin = !user.isAdmin;
+  private roles: (string | null)[] = [null, 'admin', 'super-admin'];
 
-    this.adminUserService.setAdmin(user.id, user.isAdmin).subscribe({
+  getNextRole(currentRole: string | null): string | null {
+    const index = this.roles.indexOf(currentRole);
+    return this.roles[(index + 1) % this.roles.length];
+  }
+
+  getPreviousRole(currentRole: string | null): string | null {
+    const index = this.roles.indexOf(currentRole);
+    return index > 0 ? this.roles[index - 1] : null;
+  }
+
+  changeRole(user: User, promote: boolean) {
+    const previousRole = user.role;
+    const newRole = promote ? this.getNextRole(user.role) : this.getPreviousRole(user.role);
+
+    if (newRole === previousRole) return;
+
+    user.role = newRole;
+
+    this.adminUserService.setAdmin(user.id, newRole).subscribe({
       next: updatedUser => {
-        const updated = this.users().map(u => (u.id === updatedUser.id ? updatedUser : u));
+        const updated = this.users().map(u =>
+          u.id === updatedUser.id ? { ...u, role: updatedUser.role } : u
+        );
         this.users.set(updated);
       },
       error: err => {
-        console.error(err);
-        user.isAdmin = previousValue;
+        console.error('Erreur API setAdmin :', err);
+        user.role = previousRole;
       },
     });
   }
@@ -67,5 +87,27 @@ export class ManageUsersComponent implements OnInit {
       },
       error: err => console.error(err),
     });
+  }
+
+  getRoleLabel(role: string | null): string {
+    switch (role) {
+      case 'admin':
+        return 'Administrateur';
+      case 'super-admin':
+        return 'Gigatchad';
+      default:
+        return 'Utilisateur';
+    }
+  }
+
+  getRoleClass(role: string | null): string {
+    switch (role) {
+      case 'admin':
+        return 'bg-primary/20 text-primary-800 dark:text-primary-200';
+      case 'super-admin':
+        return 'bg-yellow-200 text-yellow-800 dark:text-yellow-300';
+      default:
+        return 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200';
+    }
   }
 }

@@ -7,10 +7,10 @@ import { User } from '../models/user.model';
 export class AdminUserService {
   private api = inject(ApiService);
 
-  setAdmin(userId: number, isAdmin: boolean): Observable<User> {
+  setAdmin(userId: number, role: string | null): Observable<User> {
     return this.api
-      .put<{ success: boolean; data: User }>(`user/admin/${userId}`, { isAdmin })
-      .pipe(map(res => res.data));
+      .put<{ success: boolean; message: string; user: User }>(`user/admin/${userId}`, { role })
+      .pipe(map(res => res.user));
   }
 
   deleteUser(userId: number): Observable<void> {

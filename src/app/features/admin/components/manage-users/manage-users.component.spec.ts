@@ -20,7 +20,7 @@ describe('ManageUsersComponent', () => {
       firstname: 'Alice',
       lastname: 'Smith',
       email: 'alice@test.com',
-      isAdmin: false,
+      role: null,
       secretQuestion: 'Question 1',
       secretAnswer: 'Answer 1',
       createdAt: new Date(),
@@ -31,7 +31,7 @@ describe('ManageUsersComponent', () => {
       firstname: 'Bob',
       lastname: 'Jones',
       email: 'bob@test.com',
-      isAdmin: true,
+      role: 'admin',
       secretQuestion: 'Question 2',
       secretAnswer: 'Answer 2',
       createdAt: new Date(),
@@ -81,62 +81,77 @@ describe('ManageUsersComponent', () => {
     expect(console.error).toHaveBeenCalled();
   });
 
-  it('should toggle admin status', () => {
-    component.users.set([...mockUsers]);
-    const user = component.users()[0];
-    const updatedUser: User = { ...user, isAdmin: !user.isAdmin };
+  describe('changeRole', () => {
+    it('should promote user role', () => {
+      component.users.set([...mockUsers]);
+      const user = component.users()[0]; // Alice, role null
+      const updatedUser = { ...user, role: 'admin' };
+      adminUserServiceMock.setAdmin.and.returnValue(of(updatedUser));
 
-    adminUserServiceMock.setAdmin.and.returnValue(of(updatedUser));
+      component.changeRole(user, true);
 
-    component.toggleAdmin(user);
+      expect(adminUserServiceMock.setAdmin).toHaveBeenCalledWith(user.id, 'admin');
+      expect(component.users()[0].role).toBe('admin');
+    });
 
-    expect(component.users()[0].isAdmin).toBeTrue();
+    it('should demote user role', () => {
+      component.users.set([...mockUsers]);
+      const user = component.users()[1]; // Bob, role admin
+      const updatedUser = { ...user, role: null };
+      adminUserServiceMock.setAdmin.and.returnValue(of(updatedUser));
+
+      component.changeRole(user, false);
+
+      expect(adminUserServiceMock.setAdmin).toHaveBeenCalledWith(user.id, null);
+      expect(component.users()[1].role).toBeNull();
+    });
+
+    it('should rollback role if API fails', () => {
+      component.users.set([...mockUsers]);
+      const user = component.users()[0]; // Alice, role null
+      spyOn(console, 'error');
+      adminUserServiceMock.setAdmin.and.returnValue(throwError(() => new Error('Fail')));
+
+      component.changeRole(user, true);
+
+      expect(user.role).toBeNull();
+      expect(console.error).toHaveBeenCalledWith('Erreur API setAdmin :', jasmine.any(Error));
+    });
   });
 
-  it('should rollback admin toggle on error', () => {
-    component.users.set([...mockUsers]);
-    const user = component.users()[0];
-    const previousValue = user.isAdmin;
-    adminUserServiceMock.setAdmin.and.returnValue(throwError(() => new Error('Fail')));
-    spyOn(console, 'error');
+  describe('deleteUser', () => {
+    it('should delete user after confirmation', () => {
+      component.users.set([...mockUsers]);
+      const user = component.users()[0];
+      spyOn(window, 'confirm').and.returnValue(true);
+      adminUserServiceMock.deleteUser.and.returnValue(of(undefined));
 
-    component.toggleAdmin(user);
+      component.deleteUser(user);
 
-    expect(user.isAdmin).toBe(previousValue);
-    expect(console.error).toHaveBeenCalled();
-  });
+      expect(component.users().find(u => u.id === user.id)).toBeUndefined();
+    });
 
-  it('should delete user after confirmation', () => {
-    component.users.set([...mockUsers]);
-    const user = component.users()[0];
-    spyOn(window, 'confirm').and.returnValue(true);
-    adminUserServiceMock.deleteUser.and.returnValue(of(undefined));
+    it('should not delete user if confirmation is cancelled', () => {
+      component.users.set([...mockUsers]);
+      const user = component.users()[0];
+      spyOn(window, 'confirm').and.returnValue(false);
 
-    component.deleteUser(user);
+      component.deleteUser(user);
 
-    expect(component.users().find(u => u.id === user.id)).toBeUndefined();
-  });
+      expect(component.users().length).toBe(mockUsers.length);
+    });
 
-  it('should not delete user if confirmation is cancelled', () => {
-    component.users.set([...mockUsers]);
-    const user = component.users()[0];
-    spyOn(window, 'confirm').and.returnValue(false);
+    it('should handle delete user error gracefully', () => {
+      component.users.set([...mockUsers]);
+      const user = component.users()[0];
+      spyOn(window, 'confirm').and.returnValue(true);
+      adminUserServiceMock.deleteUser.and.returnValue(throwError(() => new Error('Delete failed')));
+      spyOn(console, 'error');
 
-    component.deleteUser(user);
+      component.deleteUser(user);
 
-    expect(component.users().length).toBe(mockUsers.length);
-  });
-
-  it('should handle delete user error gracefully', () => {
-    component.users.set([...mockUsers]);
-    const user = component.users()[0];
-    spyOn(window, 'confirm').and.returnValue(true);
-    adminUserServiceMock.deleteUser.and.returnValue(throwError(() => new Error('Delete failed')));
-    spyOn(console, 'error');
-
-    component.deleteUser(user);
-
-    expect(component.users().length).toBe(mockUsers.length);
-    expect(console.error).toHaveBeenCalled();
+      expect(component.users().length).toBe(mockUsers.length);
+      expect(console.error).toHaveBeenCalled();
+    });
   });
 });

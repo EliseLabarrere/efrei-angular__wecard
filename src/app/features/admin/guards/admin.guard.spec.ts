@@ -23,13 +23,13 @@ describe('AdminGuard', () => {
     guard = TestBed.inject(AdminGuard);
   });
 
-  it('should allow activation if user is admin', () => {
+  it('should allow activation if user has a role (admin or super-admin)', () => {
     authServiceMock.currentUser.and.returnValue({
       id: 1,
       firstname: 'Admin',
       lastname: 'User',
       email: 'admin@test.com',
-      isAdmin: true,
+      role: 'admin', // maintenant on teste role
       secretQuestion: '',
       secretAnswer: '',
       createdAt: new Date(),
@@ -40,13 +40,30 @@ describe('AdminGuard', () => {
     expect(routerMock.navigate).not.toHaveBeenCalled();
   });
 
-  it('should prevent activation if user is not admin', () => {
+  it('should allow activation if user is super-admin', () => {
     authServiceMock.currentUser.and.returnValue({
       id: 2,
+      firstname: 'Super',
+      lastname: 'Admin',
+      email: 'super@test.com',
+      role: 'super-admin',
+      secretQuestion: '',
+      secretAnswer: '',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    expect(guard.canActivate()).toBeTrue();
+    expect(routerMock.navigate).not.toHaveBeenCalled();
+  });
+
+  it('should prevent activation if user has no role', () => {
+    authServiceMock.currentUser.and.returnValue({
+      id: 3,
       firstname: 'Regular',
       lastname: 'User',
       email: 'user@test.com',
-      isAdmin: false,
+      role: '',
       secretQuestion: '',
       secretAnswer: '',
       createdAt: new Date(),

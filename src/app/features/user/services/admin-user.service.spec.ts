@@ -13,7 +13,7 @@ describe('AdminUserService', () => {
     firstname: 'Alice',
     lastname: 'Smith',
     email: 'alice@test.com',
-    isAdmin: false,
+    role: null, // mis à jour
     secretQuestion: 'Question?',
     secretAnswer: 'Answer',
     createdAt: new Date(),
@@ -37,15 +37,17 @@ describe('AdminUserService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should set admin status', done => {
-    const updatedUser: User = { ...mockUser, isAdmin: true };
-    apiServiceMock.put.and.returnValue(of({ success: true, data: updatedUser }));
+  it('should set admin role', done => {
+    const updatedUser: User = { ...mockUser, role: 'admin' };
+    apiServiceMock.put.and.returnValue(
+      of({ success: true, message: 'User updated', user: updatedUser })
+    );
 
-    service.setAdmin(mockUser.id, true).subscribe({
+    service.setAdmin(mockUser.id, 'admin').subscribe({
       next: (user: User) => {
         expect(user).toEqual(updatedUser);
         expect(apiServiceMock.put).toHaveBeenCalledWith(`user/admin/${mockUser.id}`, {
-          isAdmin: true,
+          role: 'admin',
         });
         done();
       },

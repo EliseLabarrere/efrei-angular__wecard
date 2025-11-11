@@ -11,7 +11,7 @@ export class AdminGuard implements CanActivate {
 
   canActivate(): boolean {
     const user = this.authService.currentUser();
-    if (user?.isAdmin) {
+    if (user?.role) {
       return true;
     }
     this.router.navigate(['/']);

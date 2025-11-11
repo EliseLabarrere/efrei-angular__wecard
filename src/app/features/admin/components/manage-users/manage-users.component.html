@@ -54,29 +54,35 @@
                 {{ user.createdAt | date: 'yyyy-MM-dd' }}
               </td>
               <td class="px-6 py-4 whitespace-nowrap">
-                <span
-                  class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full"
-                  [ngClass]="
-                    user.isAdmin
-                      ? 'bg-primary/20 text-primary-800 dark:text-primary-200'
-                      : 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
-                  "
-                >
-                  {{ user.isAdmin ? 'Administrateur' : 'Utilisateur' }}
-                </span>
+                <div class="flex items-center gap-2">
+                  <span
+                    class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full"
+                    [ngClass]="getRoleClass(user.role)"
+                  >
+                    {{ getRoleLabel(user.role) }}
+                  </span>
+
+                  <!-- Rétrograder -->
+                  <fa-icon
+                    *ngIf="user.role !== null"
+                    [icon]="faCircleMinus"
+                    class="text-red-500 cursor-pointer"
+                    title="Rétrograder le rôle"
+                    (click)="changeRole(user, false)"
+                  ></fa-icon>
+
+                  <!-- Promouvoir -->
+                  <fa-icon
+                    *ngIf="user.role !== 'super-admin'"
+                    [icon]="faCirclePlus"
+                    class="text-green-500 cursor-pointer"
+                    title="Promouvoir le rôle"
+                    (click)="changeRole(user, true)"
+                  ></fa-icon>
+                </div>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                 <div class="flex items-center justify-end gap-2">
-                  <button
-                    (click)="toggleAdmin(user)"
-                    class="text-gray-500 hover:text-primary dark:text-gray-400 dark:hover:text-primary transition-colors"
-                  >
-                    <fa-icon
-                      class="icon"
-                      title="Donner les droits d'administrateurs"
-                      [icon]="faUserLock"
-                    ></fa-icon>
-                  </button>
                   <button
                     (click)="deleteUser(user)"
                     class="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"

@@ -4,7 +4,7 @@ export interface User {
   lastname: string;
   email: string;
   password?: string;
-  isAdmin?: boolean;
+  role?: string;
   secretQuestion?: string;
   secretAnswer?: string;
   accountWeward?: string;

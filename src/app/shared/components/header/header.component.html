@@ -10,13 +10,15 @@
       }
     </nav>
     <div class="header__profile">
-      @if (currentUser()?.isAdmin) {
+      @if (currentUser()?.role) {
         <a
           routerLink="/admin/manage-chapters"
           title="Gestion des chapitres"
           class="header__profile-admin"
           ><fa-icon class="icon" [icon]="faFilePen"></fa-icon
         ></a>
+      }
+      @if (currentUser()?.role === 'super-admin') {
         <a
           routerLink="/admin/manage-users"
           title="Gestion des utilisateurs"
