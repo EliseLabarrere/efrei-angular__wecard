@@ -14,11 +14,8 @@ export interface User {
   updatedAt?: Date;
 }
 
-export interface UserWithToken extends User {
-  token: string;
-}
 export interface AuthResponse {
-  user: UserWithToken;
+  token: string;
   message?: string;
 }
 
