@@ -163,9 +163,8 @@ export class UserCollectionComponent implements OnInit {
         const chapters = [...this.chapters()];
         const index = chapters.findIndex(c => c.idWewardChapter === chapter.idWewardChapter);
         if (index !== -1) {
-          chapters[index] = res;
+          chapters[index] = { ...chapters[index], ...res };
           this.chapters.set(chapters);
-          // test : chapter filter
         }
       },
       error: () => this.error.set('Impossible de mettre à jour le chapitre'),
