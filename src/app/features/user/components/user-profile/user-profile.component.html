@@ -1,10 +1,10 @@
 <div class="connexion">
   <div class="connexion__intro">
-    <h1 class="text-3xl font-bold text-center text-gray-900 dark:text-white">
-      Modifier votre profil
+    <h1 class="connexion__intro-title">
+      {{ 'updateUser.title' | translate }}
     </h1>
-    <p class="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-      Mettez à jour vos informations personnelles et vos comptes externes
+    <p class="connexion__intro-description">
+      {{ 'updateUser.description' | translate }}
     </p>
   </div>
 
@@ -13,7 +13,8 @@
       <!-- Firstname -->
       <div class="connexion__form-field">
         <label for="firstname" class="connexion__form-field--label">
-          Prénom <span class="connexion__form-field--star">*</span>
+          {{ 'forms.fields.firstname' | translate }}
+          <span class="connexion__form-field--star">*</span>
         </label>
         <input
           id="firstname"
@@ -32,7 +33,8 @@
       <!-- Lastname -->
       <div class="connexion__form-field">
         <label for="lastname" class="connexion__form-field--label">
-          Nom de famille <span class="connexion__form-field--star">*</span>
+          {{ 'forms.fields.lastname' | translate }}
+          <span class="connexion__form-field--star">*</span>
         </label>
         <input
           id="lastname"
@@ -52,7 +54,7 @@
     <!-- Email -->
     <div class="connexion__form-field">
       <label for="email" class="connexion__form-field--label">
-        Adresse email <span class="connexion__form-field--star">*</span>
+        {{ 'forms.fields.email' | translate }} <span class="connexion__form-field--star">*</span>
       </label>
       <input
         id="email"
@@ -68,28 +70,35 @@
       }
     </div>
 
-    <p class="text-sm text-gray-500 dark:text-gray-400">Comptes externes (optionnel)</p>
+    <p class="connexion__form-subtitle">{{ 'updateUser.externalAccounts' | translate }}</p>
 
     <!-- Account : Weward -->
     <div class="connexion__form-field">
-      <label for="accountWeward" class="connexion__form-field--label"> Pseudo Weward </label>
-      <input
-        id="accountWeward"
-        type="text"
-        formControlName="accountWeward"
-        class="connexion__form-field--input"
-        [class.border-red-500]="isFieldInvalid('accountWeward')"
-      />
-      @if (isFieldInvalid('accountWeward')) {
-        <p class="connexion__form-field--error">
-          {{ getFieldError('accountWeward') }}
-        </p>
-      }
+      <label for="accountWeward" class="connexion__form-field--label">
+        {{ 'forms.fields.accountWeward' | translate }}
+        <span class="connexion__form-field--star">*</span>
+      </label>
+      <div>
+        <input
+          id="accountWeward"
+          type="text"
+          formControlName="accountWeward"
+          class="connexion__form-field--input"
+          [class.border-red-500]="isFieldInvalid('accountWeward')"
+        />
+        @if (isFieldInvalid('accountWeward')) {
+          <p class="connexion__form-field--error">
+            {{ getFieldError('accountWeward') }}
+          </p>
+        }
+      </div>
     </div>
 
     <!-- Account : Insta -->
     <div class="connexion__form-field">
-      <label for="accountInstagram" class="connexion__form-field--label"> Pseudo Insta </label>
+      <label for="accountInstagram" class="connexion__form-field--label">
+        {{ 'forms.fields.accountInstagram' | translate }}
+      </label>
       <input
         id="accountInstagram"
         type="text"
@@ -106,7 +115,9 @@
 
     <!-- Account : Discord -->
     <div class="connexion__form-field">
-      <label for="accountDiscord" class="connexion__form-field--label"> Pseudo Discord </label>
+      <label for="accountDiscord" class="connexion__form-field--label">
+        {{ 'forms.fields.accountDiscord' | translate }}
+      </label>
       <input
         id="accountDiscord"
         type="text"
@@ -128,16 +139,16 @@
       class="connexion__form-submit"
     >
       @if (loading()) {
-        Mise à jour en cours...
+        {{ 'updateUser.updating' | translate }}
       } @else {
-        Enregistrer les modifications
+        {{ 'updateUser.saveChanges' | translate }}
       }
     </button>
 
     <!-- Error Message -->
     @if (error()) {
-      <div class="">
-        <p class="">{{ error() }}</p>
+      <div class="connexion__error-message">
+        <p>{{ error() }}</p>
       </div>
     }
   </form>

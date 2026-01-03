@@ -1,0 +1,188 @@
+{
+  "header": {
+    "explore": "Explore",
+    "collection": "My Collection",
+    "profile": "My Profile",
+    "logout": "Log Out",
+    "login": "Log In",
+    "register": "Sign Up",
+    "adminChapters": "Manage Chapters",
+    "adminUsers": "Manage Users",
+    "toggleDarkMode": "Toggle Dark Mode",
+    "toggleLightMode": "Toggle Light Mode",
+    "selectLanguage": "Select Language"
+  },
+  "userManagement": {
+    "title": "User Management",
+    "table": {
+      "headers": {
+        "name": "Name",
+        "email": "Email",
+        "registrationDate": "Registration Date",
+        "role": "Role",
+        "actions": "Actions"
+      },
+      "actions": {
+        "demote": "Demote role",
+        "promote": "Promote role",
+        "delete": "Delete account"
+      }
+    }
+  },
+  "chapterManagement": {
+    "title": "Chapter Management",
+    "existingChapters": {
+      "title": "Existing Chapters",
+      "nameFr": "Name (FR)",
+      "nameEn": "Name (EN)",
+      "vintage": "Vintage",
+      "ephemeral": "Ephemeral",
+      "actions": "Actions",
+      "save": "Save"
+    },
+    "addChapter": {
+      "title": "Add New Chapter",
+      "nameFr": "Name (FR)",
+      "nameEn": "Name (EN)",
+      "placeholderFr": "Ex: Ocean Chapter",
+      "placeholderEn": "Ex: Oceans Chapter",
+      "vintage": "Vintage",
+      "ephemeral": "Ephemeral",
+      "add": "Add"
+    }
+  },
+  "register": {
+    "title": "Create Your Account",
+    "description": "Share your collection!",
+    "externalAccounts": "External Accounts",
+    "createAccount": "Create Account",
+    "creating": "Creating account...",
+    "successMessage": "Account created successfully!",
+    "alreadyHaveAccount": "Already have an account?",
+    "login": "Log in",
+    "error": "Error creating account"
+  },
+  "forgetPassword": {
+    "title": "Change Your Password",
+    "description": "Is that really you?",
+    "verifyEmail": "Verify My Email",
+    "verifyingEmail": "Verifying email...",
+    "verifyingAnswer": "Verifying secret answer...",
+    "changePassword": "Change My Password",
+    "successMessage": "Password changed successfully!",
+    "backToLogin": "Back to Login"
+  },
+  "login": {
+    "title": "Sign In to Your Account",
+    "description": "Welcome back!",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "loginButton": "Sign In",
+    "loggingIn": "Signing in...",
+    "successMessage": "Login successful!",
+    "dontHaveAccount": "Don't have an account?",
+    "register": "Sign up",
+    "error": "Connection error"
+  },
+  "updateUser": {
+    "title": "Edit Your Profile",
+    "description": "Update your personal information and external accounts",
+    "externalAccounts": "External Accounts",
+    "saveChanges": "Save Changes",
+    "updating": "Updating...",
+    "successMessage": "Profile updated!",
+    "loadingError": "Unable to load profile",
+    "updatingError": "Error updating profile"
+  },
+  "exploreCollection": {
+    "title": "Explore",
+    "description": "Discover other collectors and their progress",
+    "searchPlaceholder": "Search for a user...",
+    "loading": "Loading collections...",
+    "error": "Unable to load collections",
+    "stats": {
+      "completedChapters": "Completed Chapters",
+      "collectedCards": "Collected Cards"
+    }
+  },
+  "userCollection": {
+    "myCollection": "My Collection",
+    "collectionOf": "Collection of",
+    "searchPlaceholder": "Search for a chapter...",
+    "loading": "Loading collection...",
+    "errors": {
+      "userNotFound": "User not found",
+      "loadCollection": "Unable to load collection",
+      "loadSummary": "Unable to load collection summary",
+      "updateChapter": "Unable to update chapter"
+    },
+    "stats": {
+      "completedChapters": "chapters completed",
+      "cards": "cards"
+    },
+    "badges": {
+      "vintage": "Vintage",
+      "ephemeral": "Ephemeral",
+      "chapterComplete": "Chapter Complete"
+    },
+    "rarities": {
+      "Commune": "Common",
+      "Rare": "Rare",
+      "Épique": "Epic",
+      "Légendaire": "Legendary"
+    }
+  },
+  "forms": {
+    "fields": {
+      "firstname": "First Name",
+      "lastname": "Last Name",
+      "email": "Email Address",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "secretQuestion": "Secret Question",
+      "secretAnswer": "Secret Answer",
+      "accountWeward": "Weward Username",
+      "accountInstagram": "Instagram Username",
+      "accountDiscord": "Discord Username"
+    },
+    "errors": {
+      "required": "This field is required",
+      "email": "Invalid email format",
+      "minlength": "Minimum {{length}} characters",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Trade and complete your",
+      "titleHighlight": "Weward",
+      "titleEnd": "card collection",
+      "description": "Join a passionate community to discover, trade, and complete your Weward card collections. Browse other members' collections and propose trades to get the cards you're missing.",
+      "registerButton": "Sign Up Now",
+      "exploreButton": "View Collections",
+      "cardAlt": "Weward Card"
+    },
+    "howItWorks": {
+      "title": "How Does It Work?",
+      "subtitle": "Completing your collection has never been easier.",
+      "subtitleLine2": "Follow these three simple steps.",
+      "step1": {
+        "title": "1. Create Your Account",
+        "description": "Sign up for free and add the cards you own to your online collection."
+      },
+      "step2": {
+        "title": "2. Find Cards",
+        "description": "Browse other members' collections to find the cards you're missing and see what they're looking for."
+      },
+      "step3": {
+        "title": "3. Trade with Ease",
+        "description": "Propose trades to other collectors and negotiate to complete your series."
+      }
+    },
+    "cta": {
+      "title": "Ready to Join the Community?",
+      "description": "Create your account today and start trading to become the ultimate Weward collector!",
+      "button": "Sign Me Up!"
+    }
+  }
+}

@@ -6,16 +6,18 @@ import { User } from '../../../user/models/user.model';
 import { FormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faTrash, faCirclePlus, faCircleMinus } from '@fortawesome/free-solid-svg-icons';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-manage-users',
   standalone: true,
-  imports: [CommonModule, FormsModule, FontAwesomeModule],
+  imports: [CommonModule, FormsModule, FontAwesomeModule, TranslateModule],
   templateUrl: './manage-users.component.html',
 })
 export class ManageUsersComponent implements OnInit {
   private adminUserService = inject(AdminUserService);
   private userService = inject(UserService);
+  private translate = inject(TranslateService);
 
   users = signal<User[]>([]);
   loading = signal(true);
@@ -24,6 +26,13 @@ export class ManageUsersComponent implements OnInit {
   faTrash = faTrash;
   faCirclePlus = faCirclePlus;
   faCircleMinus = faCircleMinus;
+
+  private roles: (string | null)[] = [null, 'admin', 'super-admin'];
+
+  constructor() {
+    this.translate.setDefaultLang('fr');
+    this.translate.use('fr');
+  }
 
   ngOnInit() {
     this.fetchUsers();
@@ -44,8 +53,6 @@ export class ManageUsersComponent implements OnInit {
     });
   }
 
-  private roles: (string | null)[] = [null, 'admin', 'super-admin'];
-
   getNextRole(currentRole: string | null): string | null {
     const index = this.roles.indexOf(currentRole);
     return this.roles[(index + 1) % this.roles.length];
@@ -63,7 +70,6 @@ export class ManageUsersComponent implements OnInit {
     if (newRole === previousRole) return;
 
     user.role = newRole;
-
     this.adminUserService.setAdmin(user.id, newRole).subscribe({
       next: updatedUser => {
         const updated = this.users().map(u =>
@@ -80,7 +86,6 @@ export class ManageUsersComponent implements OnInit {
 
   deleteUser(user: User) {
     if (!confirm(`Supprimer l'utilisateur ${user.firstname} ?`)) return;
-
     this.adminUserService.deleteUser(user.id).subscribe({
       next: () => {
         this.users.set(this.users().filter(u => u.id !== user.id));

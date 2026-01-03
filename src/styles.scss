@@ -3,9 +3,220 @@
 @tailwind components;
 @tailwind utilities;
 
-// Connexion pages (login + register)
+// ========================================
+// CLASSES GLOBALES RÉUTILISABLES
+// ========================================
+
+.main-container {
+    @apply container mx-auto flex flex-col gap-16 py-16;
+
+    &__title {
+        @apply text-3xl font-bold text-gray-900 dark:text-white;
+    }
+}
+
+.container-auto {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+// ========================================
+// CARDS
+// ========================================
+
+.card {
+    @apply bg-white dark:bg-background-dark/50 rounded-xl shadow-md overflow-hidden;
+
+    // Card with padding (sections)
+    // &--section {
+    //     @apply bg-white dark:bg-background-dark/50 p-6 sm:p-8 rounded-xl shadow-sm;
+    // }
+}
+
+// ========================================
+// SECTIONS
+// ========================================
+
+.section {
+    @apply py-20 md:py-32;
+
+    &--white {
+        @apply bg-white dark:bg-background-dark/50;
+    }
+
+    &--orange {
+        @apply bg-primary/5 dark:bg-primary/10;
+    }
+
+    &--center {
+        @apply text-center;
+    }
+
+    &__title {
+        @apply text-3xl md:text-4xl font-bold text-gray-900 dark:text-white;
+    }
+
+    &__subtitle {
+        @apply mt-4 max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300;
+    }
+}
+
+// ========================================
+// FORMS
+// ========================================
+
+.form {
+    &__grid {
+        @apply grid grid-cols-1 lg:grid-cols-12 gap-4 items-start p-4 border border-gray-200 dark:border-gray-700 rounded-lg;
+
+        // Variante avec bordure en pointillé (pour ajout)
+        &--dashed {}
+    }
+
+    &__group {
+        @apply flex flex-col;
+
+        // Hauteur complète pour alignement vertical
+        &--full-height {
+            @apply flex flex-col justify-end h-full;
+        }
+    }
+
+    &__label {
+        @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
+    }
+
+    &__input {
+        @apply w-full px-2 py-1 bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-primary focus:border-primary text-gray-900 dark:text-white;
+
+        // Input pour nouveau contenu (background plus clair)
+        &--new {
+            @apply w-full bg-gray-50 dark:bg-gray-800/50 border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-primary focus:border-primary text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500;
+        }
+    }
+
+    &__checkbox-group {
+        @apply flex items-center gap-4 mt-2 lg:mt-0;
+    }
+
+    &__checkbox-wrapper {
+        @apply flex items-center;
+    }
+
+    &__checkbox {
+        @apply h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary;
+    }
+
+    &__checkbox-label {
+        @apply ml-2 block text-sm text-gray-900 dark:text-gray-300;
+    }
+
+    &__actions {
+        @apply flex items-end justify-end gap-2 h-full;
+
+        // Actions pour nouveau contenu (pleine largeur)
+        &--full {
+            @apply flex items-end justify-end h-full;
+        }
+    }
+}
+
+// ========================================
+// BUTTONS
+// ========================================
+
+.btn {
+    @apply px-4 py-2 rounded-lg transition-colors text-sm font-medium cursor-pointer inline-block;
+
+    &--primary {
+        @apply bg-primary text-white hover:bg-primary/90;
+    }
+
+    &--secondary {
+        @apply bg-primary/20 text-primary hover:bg-primary/30;
+    }
+
+    &--thertiary {
+        @apply bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600;
+    }
+
+    &--full {
+        @apply w-full justify-center flex items-center gap-2;
+    }
+
+    &--big {
+        @apply px-10 py-4 text-xl font-semibold;
+    }
+}
+
+// ========================================
+// TABLES
+// ========================================
+
+table {
+    @apply w-full text-left;
+
+    thead {
+        @apply bg-gray-50 dark:bg-gray-800/50 text-gray-500 dark:text-gray-400 uppercase tracking-wider text-xs;
+
+        th {
+            @apply px-6 py-3 font-medium;
+        }
+    }
+
+    tbody {
+        @apply divide-y divide-gray-200 dark:divide-gray-700;
+
+        td {
+            @apply px-6 py-4;
+
+            .td-content {
+                @apply flex items-center gap-2;
+            }
+        }
+    }
+}
+
+// ========================================
+// BADGES
+// ========================================
+
+.badge {
+    @apply px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full cursor-default;
+}
+
+// ========================================
+// ICONS
+// ========================================
+
+.icon {
+    @apply transition-colors cursor-pointer hover:scale-105;
+
+    &--red {
+        @apply text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500;
+    }
+
+    &--green {
+        @apply text-green-500 hover:text-green-700 dark:text-green-400 dark:hover:text-green-500;
+    }
+
+    &--blue {
+        @apply text-blue-500 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-500;
+    }
+}
+
+// ========================================
+// ERROR MESSAGES
+// ========================================
+.error {
+    @apply text-sm text-red-600 dark:text-red-400;
+}
+
+// ========================================
+// COMMON PAGES
+// ========================================
+// Connexion pages (login + register + update-user)
 .connexion {
-    @apply flex-grow flex-col gap-10 container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 flex items-center justify-center;
+    @apply flex-grow flex-col gap-10 container-auto py-8 md:py-12 flex items-center justify-center;
 
     &__intro {
         &-title {
@@ -39,6 +250,10 @@
             &--star {
                 @apply text-sm text-red-600 dark:text-red-400;
             }
+        }
+
+        &-subtitle {
+            @apply text-sm text-gray-500 dark:text-gray-400;
         }
 
         &-submit {
@@ -206,8 +421,4 @@
         @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6;
     }
 
-}
-
-.error {
-    @apply text-sm text-red-600 dark:text-red-400;
 }

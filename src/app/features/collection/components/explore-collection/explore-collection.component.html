@@ -1,25 +1,22 @@
-<div class="container mx-auto px-4 sm:px-6 lg:px-8 collection">
+<div class="container-auto collection">
   @if (loading()) {
-    <p>Chargement des collections...</p>
+    <p>{{ 'exploreCollection.loading' | translate }}</p>
   }
-
   @if (error()) {
     <p class="text-red-500">{{ error() }}</p>
   }
-
   <div class="collection__intro">
     <div class="collection__intro-left">
-      <h1 class="collection__intro-left--title">Explorer</h1>
-
+      <h1 class="collection__intro-left--title">{{ 'exploreCollection.title' | translate }}</h1>
       <p class="collection__intro-left--description">
-        Découvrez d'autres collectionneurs et leurs progrès
+        {{ 'exploreCollection.description' | translate }}
       </p>
     </div>
     <div class="collection__intro-right">
       <input
         type="search"
         id="search"
-        placeholder="Chercher un utilisateur..."
+        [placeholder]="'exploreCollection.searchPlaceholder' | translate"
         (input)="onSearchChange($event)"
       />
       <fa-icon class="icon" [icon]="faSearch"></fa-icon>
@@ -37,14 +34,18 @@
       >
         <h3 class="collection__user--title">{{ collection.firstname }}</h3>
         <div class="collection__user-stat">
-          <p class="collection__user-stat--label">Chapitres completés</p>
+          <p class="collection__user-stat--label">
+            {{ 'exploreCollection.stats.completedChapters' | translate }}
+          </p>
           <p class="collection__user-stat--count">
             {{ collection.ownedCards
             }}<span class="collection__user-stat--total">/{{ collection.totalCards }}</span>
           </p>
         </div>
         <div class="collection__user-stat">
-          <p class="collection__user-stat--label">Cartes collectés</p>
+          <p class="collection__user-stat--label">
+            {{ 'exploreCollection.stats.collectedCards' | translate }}
+          </p>
           <p class="collection__user-stat--count">
             {{ collection.ownedCompletedChapter
             }}<span class="collection__user-stat--total">/{{ collection.totalChapter }}</span>

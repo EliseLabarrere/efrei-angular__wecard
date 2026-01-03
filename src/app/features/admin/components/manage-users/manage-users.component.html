@@ -1,100 +1,66 @@
-<main class="container mx-auto px-4 sm:px-6 lg:px-8 flex-grow py-12 md:py-16">
-  <div class="flex justify-between items-center mb-8">
-    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Gestion des utilisateurs</h1>
-  </div>
-
-  <div class="bg-white dark:bg-background-dark/50 rounded-xl shadow-md overflow-hidden">
-    <div class="overflow-x-auto">
-      <table class="w-full text-left">
-        <thead class="bg-gray-50 dark:bg-gray-800/50">
-          <tr>
-            <th
-              class="px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"
-            >
-              Nom
-            </th>
-            <th
-              class="px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"
-            >
-              Email
-            </th>
-            <th
-              class="px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"
-            >
-              Date d'inscription
-            </th>
-            <th
-              class="px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider"
-            >
-              Rôle
-            </th>
-            <th
-              class="px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right"
-            >
-              Actions
-            </th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-          @for (user of users(); track user.id) {
-            <tr>
-              <td class="px-6 py-4 whitespace-nowrap">
-                <div class="flex items-center">
-                  <div class="ml-4">
-                    <div class="text-sm font-medium text-gray-900 dark:text-white">
-                      {{ user.firstname }} {{ user.lastname }}
-                    </div>
-                  </div>
-                </div>
-              </td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
-                {{ user.email }}
-              </td>
-              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
-                {{ user.createdAt | date: 'yyyy-MM-dd' }}
-              </td>
-              <td class="px-6 py-4 whitespace-nowrap">
-                <div class="flex items-center gap-2">
-                  <span
-                    class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full"
-                    [ngClass]="getRoleClass(user.role)"
-                  >
-                    {{ getRoleLabel(user.role) }}
-                  </span>
-
-                  <!-- Rétrograder -->
-                  <fa-icon
-                    *ngIf="user.role !== null"
-                    [icon]="faCircleMinus"
-                    class="text-red-500 cursor-pointer"
-                    title="Rétrograder le rôle"
-                    (click)="changeRole(user, false)"
-                  ></fa-icon>
-
-                  <!-- Promouvoir -->
-                  <fa-icon
-                    *ngIf="user.role !== 'super-admin'"
-                    [icon]="faCirclePlus"
-                    class="text-green-500 cursor-pointer"
-                    title="Promouvoir le rôle"
-                    (click)="changeRole(user, true)"
-                  ></fa-icon>
-                </div>
-              </td>
-              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                <div class="flex items-center justify-end gap-2">
-                  <button
-                    (click)="deleteUser(user)"
-                    class="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-500 transition-colors"
-                  >
-                    <fa-icon class="icon" title="Supprimer le compte" [icon]="faTrash"></fa-icon>
-                  </button>
-                </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  </div>
+<main class="main-container">
+  <h1 class="main-container__title">{{ 'userManagement.title' | translate }}</h1>
+  <table class="card">
+    <thead>
+      <tr>
+        <th>
+          {{ 'userManagement.table.headers.name' | translate }}
+        </th>
+        <th>
+          {{ 'userManagement.table.headers.email' | translate }}
+        </th>
+        <th>
+          {{ 'userManagement.table.headers.registrationDate' | translate }}
+        </th>
+        <th>
+          {{ 'userManagement.table.headers.role' | translate }}
+        </th>
+        <th>
+          {{ 'userManagement.table.headers.actions' | translate }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of users(); track user.id) {
+        <tr>
+          <td>{{ user.firstname }} {{ user.lastname }}</td>
+          <td>
+            {{ user.email }}
+          </td>
+          <td>
+            {{ user.createdAt | date: 'yyyy-MM-dd' }}
+          </td>
+          <td>
+            <div class="td-content">
+              <span class="badge" [ngClass]="getRoleClass(user.role)">
+                {{ getRoleLabel(user.role) }}
+              </span>
+              <fa-icon
+                *ngIf="user.role !== null"
+                [icon]="faCircleMinus"
+                class="icon icon--red"
+                [title]="'userManagement.table.actions.demote' | translate"
+                (click)="changeRole(user, false)"
+              ></fa-icon>
+              <fa-icon
+                *ngIf="user.role !== 'super-admin'"
+                [icon]="faCirclePlus"
+                class="icon icon--green"
+                [title]="'userManagement.table.actions.promote' | translate"
+                (click)="changeRole(user, true)"
+              ></fa-icon>
+            </div>
+          </td>
+          <td>
+            <fa-icon
+              class="icon icon--red"
+              [title]="'userManagement.table.actions.delete' | translate"
+              [icon]="faTrash"
+              (click)="deleteUser(user)"
+            ></fa-icon>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
 </main>

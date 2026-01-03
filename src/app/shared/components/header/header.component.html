@@ -2,41 +2,85 @@
   <div class="header">
     <a routerLink="/" class="header__title">Wecards</a>
     <nav class="header__nav">
-      <a routerLink="/collection/explore" class="header__nav-link">Explorer</a>
+      <a routerLink="/collection/explore" class="header__nav-link">
+        {{ 'header.explore' | translate }}
+      </a>
       @if (currentUser()) {
-        <a routerLink="/collection/user/{{ currentUser()?.id }}" class="header__nav-link"
-          >Ma Collection</a
-        >
+        <a routerLink="/collection/user/{{ currentUser()?.id }}" class="header__nav-link">
+          {{ 'header.collection' | translate }}
+        </a>
       }
     </nav>
     <div class="header__profile">
+      <!-- Admin Icons -->
       @if (currentUser()?.role) {
         <a
           routerLink="/admin/manage-chapters"
-          title="Gestion des chapitres"
+          [title]="'header.adminChapters' | translate"
           class="header__profile-admin"
-          ><fa-icon class="icon" [icon]="faFilePen"></fa-icon
-        ></a>
+        >
+          <fa-icon class="icon" [icon]="faFilePen"></fa-icon>
+        </a>
       }
       @if (currentUser()?.role === 'super-admin') {
         <a
           routerLink="/admin/manage-users"
-          title="Gestion des utilisateurs"
+          [title]="'header.adminUsers' | translate"
           class="header__profile-admin"
-          ><fa-icon class="icon" [icon]="faUserPen"></fa-icon
-        ></a>
+        >
+          <fa-icon class="icon" [icon]="faUserPen"></fa-icon>
+        </a>
       }
+
+      <!-- User Profile & Auth -->
       @if (currentUser()) {
-        <a routerLink="/user/profile" title="Profile" class="header__profile-user"
-          ><fa-icon class="icon" [icon]="faUser"></fa-icon
-        ></a>
-        <button (click)="logout()" title="Se déconnecter" class="header__profile-user">
+        <a
+          routerLink="/user/profile"
+          [title]="'header.profile' | translate"
+          class="header__profile-user"
+        >
+          <fa-icon class="icon" [icon]="faUser"></fa-icon>
+        </a>
+        <button
+          (click)="logout()"
+          [title]="'header.logout' | translate"
+          class="header__profile-user"
+        >
           <fa-icon class="icon" [icon]="faRightFromBracket"></fa-icon>
         </button>
       } @else {
-        <a routerLink="/auth/login" class="header__profile-login" href="#">Connexion</a>
-        <a routerLink="/auth/register" class="header__profile-register" href="#">Inscription</a>
+        <a routerLink="/auth/login" class="header__profile-login">
+          {{ 'header.login' | translate }}
+        </a>
+        <a routerLink="/auth/register" class="header__profile-register">
+          {{ 'header.register' | translate }}
+        </a>
       }
+
+      <!-- Language Dropdown -->
+      <div class="header__profile-language" (appClickOutside)="showLanguageDropdown.set(false)">
+        <button
+          (click)="toggleLanguageDropdown()"
+          [title]="'header.selectLanguage' | translate"
+          class="header__profile-language-btn"
+        >
+          <span class="header__profile-language-flag">{{ getCurrentLanguageFlag() }}</span>
+        </button>
+        @if (showLanguageDropdown()) {
+          <div class="header__profile-language-dropdown">
+            @for (lang of languages; track lang.code) {
+              <button
+                (click)="selectLanguage(lang.code)"
+                class="header__profile-language-option"
+                [class.active]="currentLanguage() === lang.code"
+              >
+                <span class="header__profile-language-option-flag">{{ lang.flag }}</span>
+                <span class="header__profile-language-option-name">{{ lang.name }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
     </div>
   </div>
 </header>

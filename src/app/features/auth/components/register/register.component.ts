@@ -9,6 +9,7 @@ import {
   ValidationErrors,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth.service';
 import { RegisterPayload } from '../../models/user.model';
 
@@ -25,13 +26,14 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TranslateModule],
   templateUrl: './register.component.html',
 })
 export class RegisterComponent {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   registerForm: FormGroup;
   loading = signal(false);
@@ -47,7 +49,7 @@ export class RegisterComponent {
         confirmPassword: ['', [Validators.required]],
         secretQuestion: ['', [Validators.required, Validators.minLength(2)]],
         secretAnswer: ['', [Validators.required, Validators.minLength(2)]],
-        accountWeward: [''],
+        accountWeward: ['', [Validators.required, Validators.minLength(2)]],
         accountInstagram: [''],
         accountDiscord: [''],
       },
@@ -61,7 +63,6 @@ export class RegisterComponent {
       this.error.set('');
 
       const formValues = this.registerForm.value;
-
       const payload: RegisterPayload = {
         firstname: formValues.firstname,
         lastname: formValues.lastname,
@@ -78,11 +79,12 @@ export class RegisterComponent {
       this.authService.register(payload).subscribe({
         next: () => {
           this.loading.set(false);
+          alert(this.translate.instant('register.successMessage'));
           this.router.navigate(['/']);
         },
         error: err => {
           this.loading.set(false);
-          this.error.set(err.message || 'Erreur lors de la création du compte');
+          this.error.set(err.message || this.translate.instant('register.error'));
         },
       });
     }
@@ -97,14 +99,21 @@ export class RegisterComponent {
     const field = this.registerForm.get(fieldName);
 
     if (field?.errors) {
-      if (field.errors['required']) return 'Ce champ est requis';
-      if (field.errors['email']) return "Format d'email invalide";
-      if (field.errors['minlength'])
-        return `Minimum ${field.errors['minlength'].requiredLength} caractères`;
+      if (field.errors['required']) {
+        return this.translate.instant('forms.errors.required');
+      }
+      if (field.errors['email']) {
+        return this.translate.instant('forms.errors.email');
+      }
+      if (field.errors['minlength']) {
+        return this.translate.instant('forms.errors.minlength', {
+          length: field.errors['minlength'].requiredLength,
+        });
+      }
     }
 
     if (fieldName === 'confirmPassword' && this.registerForm.errors?.['passwordMismatch']) {
-      return 'Les mots de passe ne correspondent pas';
+      return this.translate.instant('forms.errors.passwordMismatch');
     }
 
     return '';

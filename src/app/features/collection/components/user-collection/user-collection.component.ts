@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { faAngleDown, faSearch } from '@fortawesome/free-solid-svg-icons';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { ChapterService } from '../../../chapter/services/chapter.service';
 import { CollectionService } from '../../../collection/services/collection.service';
@@ -19,7 +20,14 @@ import { UserCollectionSummary } from '../../models/user-collection-summary.mode
 @Component({
   selector: 'app-user-collection',
   standalone: true,
-  imports: [CommonModule, FormsModule, CardRarityDirective, CardCountDirective, FontAwesomeModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    CardRarityDirective,
+    CardCountDirective,
+    FontAwesomeModule,
+    TranslateModule,
+  ],
   templateUrl: './user-collection.component.html',
 })
 export class UserCollectionComponent implements OnInit {
@@ -29,6 +37,7 @@ export class UserCollectionComponent implements OnInit {
   private chapterService = inject(ChapterService);
   private collectionService = inject(CollectionService);
   private authService = inject(AuthService);
+  private translate = inject(TranslateService);
 
   // State
   // -------------------------
@@ -50,7 +59,7 @@ export class UserCollectionComponent implements OnInit {
     const userId = userIdParam ? +userIdParam : null;
 
     if (!userId) {
-      this.error.set('Utilisateur introuvable');
+      this.error.set(this.translate.instant('userCollection.errors.userNotFound'));
       return;
     }
 
@@ -67,7 +76,7 @@ export class UserCollectionComponent implements OnInit {
     this.loading.set(true);
     this.chapterService.getUserChapters(userId).subscribe({
       next: res => this.chapters.set(res),
-      error: () => this.error.set('Impossible de charger la collection'),
+      error: () => this.error.set(this.translate.instant('userCollection.errors.loadCollection')),
       complete: () => this.loading.set(false),
     });
   }
@@ -75,7 +84,7 @@ export class UserCollectionComponent implements OnInit {
   private loadCollection(userId: number) {
     this.collectionService.getUserCollection(userId).subscribe({
       next: res => this.collection.set(res),
-      error: () => this.error.set('Impossible de charger le résumé de la collection'),
+      error: () => this.error.set(this.translate.instant('userCollection.errors.loadSummary')),
     });
   }
 
@@ -167,7 +176,7 @@ export class UserCollectionComponent implements OnInit {
           this.chapters.set(chapters);
         }
       },
-      error: () => this.error.set('Impossible de mettre à jour le chapitre'),
+      error: () => this.error.set(this.translate.instant('userCollection.errors.updateChapter')),
     });
   }
 }

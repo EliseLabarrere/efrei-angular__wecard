@@ -18,4 +18,10 @@ export class AdminChapterService {
       .post<{ success: boolean; data: Chapter }>(`weward/update-chapter/${id}`, chapter)
       .pipe(map(res => res.data));
   }
+
+  deleteChapter(id: number): Observable<Chapter> {
+    return this.api
+      .get<{ success: boolean; data: Chapter }>(`weward/delete-chapter/${id}`)
+      .pipe(map(res => res.data));
+  }
 }

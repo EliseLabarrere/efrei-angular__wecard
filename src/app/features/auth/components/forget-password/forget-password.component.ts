@@ -9,6 +9,7 @@ import {
   ValidationErrors,
 } from '@angular/forms';
 import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ApiService } from '../../../../shared/services/api.service';
 
 function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
@@ -23,13 +24,14 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
 @Component({
   selector: 'app-forget-password',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TranslateModule],
   templateUrl: './forget-password.component.html',
 })
 export class ForgetPasswordComponent {
   private fb = inject(FormBuilder);
   private api = inject(ApiService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   forgetPasswordForm: FormGroup;
   loading = signal(false);
@@ -80,7 +82,9 @@ export class ForgetPasswordComponent {
         error: err => {
           this.loading.set(false);
           this.error.set(
-            err.error?.message || err.message || 'Impossible de récupérer la question secrète'
+            err.error?.message ||
+              err.message ||
+              this.translate.instant('forms.errors.fetchSecretQuestionError')
           );
         },
       });
@@ -111,12 +115,15 @@ export class ForgetPasswordComponent {
         .subscribe({
           next: () => {
             this.loading.set(false);
+            alert(this.translate.instant('forgetPassword.successMessage'));
             this.router.navigate(['/auth/login']);
           },
           error: err => {
             this.loading.set(false);
             this.error.set(
-              err.error?.message || err.message || 'Erreur lors du changement de mot de passe'
+              err.error?.message ||
+                err.message ||
+                this.translate.instant('forms.errors.resetPasswordError')
             );
           },
         });
@@ -132,14 +139,21 @@ export class ForgetPasswordComponent {
     const field = this.forgetPasswordForm.get(fieldName);
 
     if (field?.errors) {
-      if (field.errors['required']) return 'Ce champ est requis';
-      if (field.errors['email']) return "Format d'email invalide";
-      if (field.errors['minlength'])
-        return `Minimum ${field.errors['minlength'].requiredLength} caractères`;
+      if (field.errors['required']) {
+        return this.translate.instant('forms.errors.required');
+      }
+      if (field.errors['email']) {
+        return this.translate.instant('forms.errors.email');
+      }
+      if (field.errors['minlength']) {
+        return this.translate.instant('forms.errors.minlength', {
+          length: field.errors['minlength'].requiredLength,
+        });
+      }
     }
 
     if (fieldName === 'confirmPassword' && this.forgetPasswordForm.errors?.['passwordMismatch']) {
-      return 'Les mots de passe ne correspondent pas';
+      return this.translate.instant('forms.errors.passwordMismatch');
     }
 
     return '';

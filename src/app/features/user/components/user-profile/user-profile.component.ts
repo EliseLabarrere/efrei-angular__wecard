@@ -8,6 +8,7 @@ import {
   AbstractControl,
   ValidationErrors,
 } from '@angular/forms';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { UserService } from '../../services/user.service';
 import { User } from '../../models/user.model';
 
@@ -24,12 +25,13 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
 @Component({
   selector: 'app-user-profile',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TranslateModule],
   templateUrl: './user-profile.component.html',
 })
 export class UserProfileComponent {
   private fb = inject(FormBuilder);
   private userService = inject(UserService);
+  private translate = inject(TranslateService);
 
   editProfileForm: FormGroup;
   loading = signal(false);
@@ -42,11 +44,7 @@ export class UserProfileComponent {
         firstname: ['', [Validators.required, Validators.minLength(2)]],
         lastname: ['', [Validators.required, Validators.minLength(2)]],
         email: ['', [Validators.required, Validators.email]],
-        password: [''],
-        confirmPassword: [''],
-        secretQuestion: ['', [Validators.required, Validators.minLength(2)]],
-        secretAnswer: ['', [Validators.required, Validators.minLength(2)]],
-        accountWeward: [''],
+        accountWeward: ['', [Validators.required, Validators.email]],
         accountInstagram: [''],
         accountDiscord: [''],
       },
@@ -73,7 +71,7 @@ export class UserProfileComponent {
       },
       error: err => {
         console.error(err);
-        this.error.set('Impossible de charger le profil');
+        this.error.set(this.translate.instant('forms.errors.loadProfile'));
         this.loading.set(false);
       },
     });
@@ -98,12 +96,12 @@ export class UserProfileComponent {
 
       this.userService.updateUser(updatedUser).subscribe({
         next: () => {
-          alert('Profil mis à jour !');
+          alert(this.translate.instant('updateUser.successMessage'));
           this.loading.set(false);
         },
         error: err => {
           console.error(err);
-          this.error.set('Erreur lors de la mise à jour du profil');
+          this.error.set(this.translate.instant('forms.errors.updateProfile'));
           this.loading.set(false);
         },
       });
@@ -119,14 +117,21 @@ export class UserProfileComponent {
     const field = this.editProfileForm.get(fieldName);
 
     if (field?.errors) {
-      if (field.errors['required']) return 'Ce champ est requis';
-      if (field.errors['email']) return "Format d'email invalide";
-      if (field.errors['minlength'])
-        return `Minimum ${field.errors['minlength'].requiredLength} caractères`;
+      if (field.errors['required']) {
+        return this.translate.instant('forms.errors.required');
+      }
+      if (field.errors['email']) {
+        return this.translate.instant('forms.errors.email');
+      }
+      if (field.errors['minlength']) {
+        return this.translate.instant('forms.errors.minlength', {
+          length: field.errors['minlength'].requiredLength,
+        });
+      }
     }
 
     if (fieldName === 'confirmPassword' && this.editProfileForm.errors?.['passwordMismatch']) {
-      return 'Les mots de passe ne correspondent pas';
+      return this.translate.instant('forms.errors.passwordMismatch');
     }
 
     return '';

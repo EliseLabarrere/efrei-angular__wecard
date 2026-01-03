@@ -1,0 +1,59 @@
+.home {
+  &__hero {
+    @apply grid md:grid-cols-2 gap-12 items-center;
+
+    &-content {
+      @apply text-center md:text-left flex flex-col gap-6;
+
+      &--title {
+        @apply text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white;
+      }
+
+      &--description {
+        @apply text-lg text-gray-600 dark:text-gray-300;
+      }
+
+      &--buttons {
+        @apply mt-2 flex justify-center md:justify-start gap-4;
+      }
+    }
+
+
+    &-cards {
+      @apply relative;
+
+      &-grid {
+        @apply grid grid-cols-3 gap-4 transform -rotate-3;
+
+        &--card {
+          @apply w-full h-48 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center transform hover:scale-105 transition-transform;
+
+          img {
+            @apply w-full h-full object-cover rounded-lg shadow-lg;
+          }
+        }
+      }
+    }
+
+  }
+
+  &__steps {
+    @apply mt-16 grid md:grid-cols-3 gap-12 text-center;
+
+    &-step {
+      @apply flex flex-col items-center gap-2;
+
+      &--icon {
+        @apply flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 text-primary text-4xl;
+      }
+
+      &--title {
+        @apply mt-4 text-xl font-bold text-gray-900 dark:text-white;
+      }
+
+      &--description {
+        @apply text-gray-600 dark:text-gray-400;
+      }
+    }
+  }
+}

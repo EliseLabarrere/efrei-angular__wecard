@@ -2,18 +2,20 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, TranslateModule],
   templateUrl: './login.component.html',
 })
 export class LoginComponent {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private translate = inject(TranslateService);
 
   loginForm: FormGroup;
   loading = signal(false);
@@ -38,7 +40,9 @@ export class LoginComponent {
         },
         error: err => {
           this.loading.set(false);
-          this.error.set(err.error?.message || err.message || 'Erreur de connexion');
+          this.error.set(
+            err.error?.message || err.message || this.translate.instant('login.error')
+          );
         },
       });
     }
@@ -51,12 +55,21 @@ export class LoginComponent {
 
   getFieldError(fieldName: string): string {
     const field = this.loginForm.get(fieldName);
+
     if (field?.errors) {
-      if (field.errors['required']) return 'Ce champ est requis';
-      if (field.errors['email']) return "Format d'email invalide";
-      if (field.errors['minlength'])
-        return `Minimum ${field.errors['minlength'].requiredLength} caractères`;
+      if (field.errors['required']) {
+        return this.translate.instant('forms.errors.required');
+      }
+      if (field.errors['email']) {
+        return this.translate.instant('forms.errors.email');
+      }
+      if (field.errors['minlength']) {
+        return this.translate.instant('forms.errors.minlength', {
+          length: field.errors['minlength'].requiredLength,
+        });
+      }
     }
+
     return '';
   }
 }

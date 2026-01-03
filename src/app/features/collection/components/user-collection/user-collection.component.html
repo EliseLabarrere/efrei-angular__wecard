@@ -1,26 +1,29 @@
-<div class="container mx-auto px-4 sm:px-6 lg:px-8 collection">
+<div class="container-auto collection">
   @if (loading()) {
-    <p>Chargement de la collection...</p>
+    <p>{{ 'userCollection.loading' | translate }}</p>
   }
-
   @if (error()) {
-    <p class="error">{{ error() }}</p>
+    <p class="text-red-500">{{ error() }}</p>
   }
-
   <div class="collection__intro">
     <div class="collection__intro-left">
       @if (isOwnCollection()) {
-        <h1 class="collection__intro-left--title">Ma Collection</h1>
+        <h1 class="collection__intro-left--title">
+          {{ 'userCollection.myCollection' | translate }}
+        </h1>
       } @else {
-        <h1 class="collection__intro-left--title">Collection de {{ collection()?.firstname }}</h1>
+        <h1 class="collection__intro-left--title">
+          {{ 'userCollection.collectionOf' | translate }} {{ collection()?.firstname }}
+        </h1>
       }
-
       @if (collection()) {
         <p class="collection__intro-left--description">
-          {{ ownedCompletedChapterCount() }} / {{ chapters().length }} chapitres complétés
+          {{ ownedCompletedChapterCount() }} / {{ chapters().length }}
+          {{ 'userCollection.stats.completedChapters' | translate }}
         </p>
         <p class="collection__intro-left--description">
-          {{ ownedCardsCount() }} / {{ collection()?.totalCards }} cartes
+          {{ ownedCardsCount() }} / {{ collection()?.totalCards }}
+          {{ 'userCollection.stats.cards' | translate }}
         </p>
       }
     </div>
@@ -28,7 +31,7 @@
       <input
         type="search"
         id="search"
-        placeholder="Chercher un chapitre..."
+        [placeholder]="'userCollection.searchPlaceholder' | translate"
         (input)="onSearchChange($event)"
       />
       <fa-icon class="icon" [icon]="faSearch"></fa-icon>
@@ -42,16 +45,20 @@
             {{ chapter.WewardChapter.fr }} ({{ chapter.WewardChapter.en }})
           </h3>
           @if (chapter.WewardChapter.isVintage) {
-            <span class="collection__chapter_summary-left--badge vintage">Vintage</span>
+            <span class="collection__chapter_summary-left--badge vintage">{{
+              'userCollection.badges.vintage' | translate
+            }}</span>
           }
           @if (chapter.WewardChapter.isEphemeral) {
-            <span class="collection__chapter_summary-left--badge ephemeral">Éphémère</span>
+            <span class="collection__chapter_summary-left--badge ephemeral">{{
+              'userCollection.badges.ephemeral' | translate
+            }}</span>
           }
         </div>
         <span class="collection__chapter_summary-right">
           @if (isChapterComplete(chapter)) {
             <span class="collection__chapter_summary-right--count completed">
-              Chapitre complet
+              {{ 'userCollection.badges.chapterComplete' | translate }}
             </span>
           } @else {
             <span class="collection__chapter_summary-right--count">
@@ -73,10 +80,10 @@
                 {{ card.rank }}
               </p>
             }
-
             <div class="collection__content_card-middle">
-              <p class="collection__content_card-middle--text">{{ card.rarity }}</p>
-
+              <p class="collection__content_card-middle--text">
+                {{ 'userCollection.rarities.' + card.rarity | translate }}
+              </p>
               <div class="">
                 @for (s of getStarsArray(card.stars); track $index) {
                   @if (card.count === 0) {

@@ -1,0 +1,187 @@
+{
+  "header": {
+    "explore": "Explorer",
+    "collection": "Ma Collection",
+    "profile": "Mon Profil",
+    "logout": "Se déconnecter",
+    "login": "Se connecter",
+    "register": "S'inscrire",
+    "adminChapters": "Gérer les chapitres",
+    "adminUsers": "Gérer les utilisateurs",
+    "toggleDarkMode": "Basculer le mode sombre",
+    "toggleLightMode": "Basculer le mode clair",
+    "selectLanguage": "Choisir la langue"
+  },
+  "userManagement": {
+    "title": "Gestion des utilisateurs",
+    "table": {
+      "headers": {
+        "name": "Nom",
+        "email": "Email",
+        "registrationDate": "Date d'inscription",
+        "role": "Rôle",
+        "actions": "Actions"
+      },
+      "actions": {
+        "demote": "Rétrograder le rôle",
+        "promote": "Promouvoir le rôle",
+        "delete": "Supprimer le compte"
+      }
+    }
+  },
+  "chapterManagement": {
+    "title": "Gestion des chapitres",
+    "existingChapters": {
+      "title": "Chapitres existants",
+      "nameFr": "Nom (FR)",
+      "nameEn": "Nom (EN)",
+      "vintage": "Vintage",
+      "ephemeral": "Éphémère",
+      "actions": "Actions",
+      "save": "Sauvegarder"
+    },
+    "addChapter": {
+      "title": "Ajouter un nouveau chapitre",
+      "nameFr": "Nom (FR)",
+      "nameEn": "Nom (EN)",
+      "placeholderFr": "Ex: Chapitre des Océans",
+      "placeholderEn": "Ex: Oceans Chapter",
+      "vintage": "Vintage",
+      "ephemeral": "Éphémère",
+      "add": "Ajouter"
+    }
+  },
+  "register": {
+    "title": "Créez votre compte",
+    "description": "Partagez votre collection !",
+    "externalAccounts": "Comptes externes",
+    "createAccount": "Créer le compte",
+    "creating": "Création en cours...",
+    "successMessage": "Compte créé avec succès !",
+    "alreadyHaveAccount": "Vous avez déjà un compte ?",
+    "login": "Se connecter",
+    "error": "Erreur lors de la création du compte"
+  },
+  "forgetPassword": {
+    "title": "Changez votre mot de passe",
+    "description": "Est-ce que c'est bien vous ?",
+    "verifyEmail": "Vérifier mon email",
+    "verifyingEmail": "Vérification de l'email...",
+    "verifyingAnswer": "Vérification de la réponse secrète...",
+    "changePassword": "Changer mon mot de passe",
+    "successMessage": "Mot de passe modifié avec succès !",
+    "backToLogin": "Retour à la connexion"
+  },
+  "login": {
+    "title": "Connexion à votre compte",
+    "description": "Heureux de vous revoir !",
+    "rememberMe": "Se souvenir de moi",
+    "forgotPassword": "Mot de passe oublié ?",
+    "loginButton": "Se connecter",
+    "loggingIn": "Connexion en cours...",
+    "successMessage": "Connexion réussie !",
+    "dontHaveAccount": "Vous n'avez pas de compte ?",
+    "register": "S'inscrire",
+    "error": "Erreur de connexion"
+  },
+  "updateUser": {
+    "title": "Modifier votre profil",
+    "description": "Mettez à jour vos informations personnelles et vos comptes externes",
+    "externalAccounts": "Comptes externes",
+    "saveChanges": "Enregistrer les modifications",
+    "updating": "Mise à jour en cours...",
+    "successMessage": "Profil mis à jour !",
+    "loadingError": "Impossible de charger le profil",
+    "updatingError": "Erreur lors de la mise à jour du profil"
+  },
+  "exploreCollection": {
+    "title": "Explorer",
+    "description": "Découvrez d'autres collectionneurs et leurs progrès",
+    "searchPlaceholder": "Chercher un utilisateur...",
+    "loading": "Chargement des collections...",
+    "error": "Impossible de charger les collections",
+    "stats": {
+      "completedChapters": "Chapitres completés",
+      "collectedCards": "Cartes collectés"
+    }
+  },
+  "userCollection": {
+    "myCollection": "Ma Collection",
+    "collectionOf": "Collection de",
+    "searchPlaceholder": "Chercher un chapitre...",
+    "loading": "Chargement de la collection...",
+    "errors": {
+      "userNotFound": "Utilisateur introuvable",
+      "loadCollection": "Impossible de charger la collection",
+      "loadSummary": "Impossible de charger le résumé de la collection",
+      "updateChapter": "Impossible de mettre à jour le chapitre"
+    },
+    "stats": {
+      "completedChapters": "chapitres complétés",
+      "cards": "cartes"
+    },
+    "badges": {
+      "vintage": "Vintage",
+      "ephemeral": "Éphémère",
+      "chapterComplete": "Chapitre complet"
+    },
+    "rarities": {
+      "Commune": "Commune",
+      "Rare": "Rare",
+      "Épique": "Épique",
+      "Légendaire": "Légendaire"
+    }
+  },
+  "forms": {
+    "fields": {
+      "firstname": "Prénom",
+      "lastname": "Nom de famille",
+      "email": "Adresse email",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "secretQuestion": "Question secrète",
+      "secretAnswer": "Réponse secrète",
+      "accountWeward": "Weward",
+      "accountInstagram": "Insta",
+      "accountDiscord": "Discord"
+    },
+    "errors": {
+      "required": "Ce champ est requis",
+      "email": "Format d'email invalide",
+      "minlength": "Minimum {{length}} caractères",
+      "passwordMismatch": "Les mots de passe ne correspondent pas"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Échangez et complétez votre collection de cartes",
+      "titleHighlight": "Weward",
+      "description": "Rejoignez une communauté de passionnés pour découvrir, échanger et compléter vos collections de cartes Weward. Consultez les collections des autres membres et proposez des échanges pour obtenir les cartes qui vous manquent.",
+      "registerButton": "S'inscrire maintenant",
+      "exploreButton": "Voir les collections",
+      "cardAlt": "Carte Weward"
+    },
+    "howItWorks": {
+      "title": "Comment ça marche ?",
+      "subtitle": "Compléter votre collection n'a jamais été aussi simple.",
+      "subtitleLine2": "Suivez ces trois étapes faciles.",
+      "step1": {
+        "title": "1. Créez votre compte",
+        "description": "Inscrivez-vous gratuitement et ajoutez les cartes que vous possédez à votre collection en ligne."
+      },
+      "step2": {
+        "title": "2. Trouvez des cartes",
+        "description": "Parcourez les collections des autres membres pour trouver les cartes qui vous manquent et voir ce qu'ils recherchent."
+      },
+      "step3": {
+        "title": "3. Échangez en toute simplicité",
+        "description": "Proposez des échanges aux autres collectionneurs et négociez pour compléter vos séries."
+      }
+    },
+    "cta": {
+      "title": "Prêt à rejoindre la communauté ?",
+      "description": "Créez votre compte dès aujourd'hui et commencez à échanger pour devenir le plus grand collectionneur Weward !",
+      "button": "Je m'inscris !"
+    }
+  }
+}

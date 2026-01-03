@@ -1,16 +1,18 @@
 <div class="connexion">
   <div class="connexion__intro">
-    <h1 class="text-3xl font-bold text-center text-gray-900 dark:text-white">
-      Connexion à votre compte
+    <h1 class="connexion__intro-title">
+      {{ 'login.title' | translate }}
     </h1>
-    <p class="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
-      Heureux de vous revoir !
+    <p class="connexion__intro-description">
+      {{ 'login.description' | translate }}
     </p>
   </div>
   <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="connexion__form">
     <!-- Email -->
     <div class="connexion__form-field">
-      <label for="email" class="connexion__form-field--label"> Adresse email </label>
+      <label for="email" class="connexion__form-field--label">
+        {{ 'forms.fields.email' | translate }}
+      </label>
       <input
         id="email"
         type="email"
@@ -24,10 +26,11 @@
         </p>
       }
     </div>
-
     <!-- Password -->
     <div class="connexion__form-field">
-      <label for="password" class="connexion__form-field--label"> Mot de passe </label>
+      <label for="password" class="connexion__form-field--label">
+        {{ 'forms.fields.password' | translate }}
+      </label>
       <input
         id="password"
         type="password"
@@ -41,18 +44,16 @@
         </p>
       }
     </div>
-
     <!-- Remind me button and Forget password link -->
     <div class="connexion__form-action">
-      <label class="" for="remember-me"
-        ><input class="" id="remember-me" name="remember-me" type="checkbox" /> Se souvenir de
-        moi</label
+      <label for="remember-me"
+        ><input id="remember-me" name="remember-me" type="checkbox" />
+        {{ 'login.rememberMe' | translate }}</label
       >
       <a class="connexion__form-action--link" routerLink="/auth/forget-password">
-        Mot de passe oublié ?
+        {{ 'login.forgotPassword' | translate }}
       </a>
     </div>
-
     <!-- Submit Button -->
     <div>
       <button
@@ -61,14 +62,12 @@
         class="connexion__form-submit"
       >
         @if (loading()) {
-          <span class=""></span>
-          Connexion en cours...
+          {{ 'login.loggingIn' | translate }}
         } @else {
-          Se connecter
+          {{ 'login.loginButton' | translate }}
         }
       </button>
     </div>
-
     <!-- Error Message -->
     @if (error()) {
       <p class="connexion__form-field--error text-center">{{ error() }}</p>
