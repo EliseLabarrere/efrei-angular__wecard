@@ -36,6 +36,10 @@ header {
             @apply px-4 py-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/20 transition-colors text-sm font-medium;
         }
 
+        &-theme {
+            @apply flex items-center justify-center h-10 w-10 rounded-full bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-primary transition-colors;
+        }
+
         &-language {
             @apply relative;
 

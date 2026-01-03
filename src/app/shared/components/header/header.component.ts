@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../../features/auth/services/auth.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { ClickOutsideDirective } from '../../../shared/directives/click-outside.directive';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -25,10 +26,12 @@ import {
 export class HeaderComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private themeService = inject(ThemeService);
   private languageService = inject(LanguageService);
   private translate = inject(TranslateService);
 
   currentUser = this.authService.currentUser;
+  isDarkMode = this.themeService.isDarkMode;
 
   // Language
   currentLanguage = this.languageService.currentLanguage;
@@ -50,6 +53,10 @@ export class HeaderComponent {
   logout() {
     this.authService.logout();
     this.router.navigate(['/']);
+  }
+
+  toggleTheme() {
+    this.themeService.toggleTheme();
   }
 
   toggleLanguageDropdown() {
