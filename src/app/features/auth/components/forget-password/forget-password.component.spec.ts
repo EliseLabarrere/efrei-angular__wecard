@@ -50,7 +50,7 @@ describe('ForgetPasswordComponent', () => {
   it('devrait retourner un message si email invalide', () => {
     component.forgetPasswordForm.get('email')?.setValue('not-an-email');
     component.forgetPasswordForm.get('email')?.markAsTouched();
-    expect(component.getFieldError('email')).toBe("Format d'email invalide");
+    expect(component.getFieldError('email')).toBe('Format de mail invalide');
   });
 
   it('devrait récupérer la question secrète', fakeAsync(() => {

@@ -79,7 +79,7 @@ describe('RegisterComponent', () => {
     const control = component.registerForm.get('email');
     control?.setValue('not-an-email');
     control?.markAsTouched();
-    expect(component.getFieldError('email')).toBe("Format d'email invalide");
+    expect(component.getFieldError('email')).toBe('Format de mail invalide');
   });
 
   it('devrait appeler AuthService.register et Router.navigate en cas de succès', () => {

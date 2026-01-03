@@ -51,7 +51,7 @@ describe('LoginComponent', () => {
     const emailControl = component.loginForm.get('email');
     emailControl?.setValue('invalid-email');
     emailControl?.markAsTouched();
-    expect(component.getFieldError('email')).toBe("Format d'email invalide");
+    expect(component.getFieldError('email')).toBe('Format de mail invalide');
   });
 
   it('devrait retourner un message si password trop court', () => {
